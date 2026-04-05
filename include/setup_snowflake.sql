@@ -1,0 +1,18 @@
+-- Создание базы данных
+CREATE DATABASE IF NOT EXISTS BANK_DWH;
+
+-- Создание схем для слоев
+CREATE SCHEMA IF NOT EXISTS BANK_DWH.RAW;
+CREATE SCHEMA IF NOT EXISTS BANK_DWH.CORE;
+CREATE SCHEMA IF NOT EXISTS BANK_DWH.DATAMART;
+
+-- Создание формата файла CSV (Stage 1)
+CREATE OR REPLACE FILE FORMAT BANK_DWH.RAW.CSV_FORMAT
+    TYPE = 'CSV'
+    FIELD_DELIMITER = ','
+    SKIP_HEADER = 1
+    NULL_IF = ('NULL', 'null')
+    EMPTY_FIELD_AS_NULL = TRUE;
+
+-- Создание внутренней стадии (Internal Stage) для загрузки файлов
+CREATE OR REPLACE STAGE BANK_DWH.RAW.INTERNAL_STAGE;

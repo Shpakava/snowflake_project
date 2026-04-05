@@ -1,0 +1,4 @@
+CLIENT_ID,FIRST_NAME,LAST_NAME,EMAIL,DOB,REG_DATE
+C1,Ivan,Ivanov,ivanivanov@example.com,1990-01-15,2023-01-01
+C2,Anna,Petrova,anna@example.com,1995-05-20,2023-02-10
+C3,Petr,Petrov,petr@example.com,1990-06-12,2023-02-15
